@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login__container">
+        <form class="login-form" action="">
+            <h2>Login</h2>
+            <br style="background-color: yellow;">
+            <div class="input__container">
+                <div class="input__area">
+                    <input type="text" id="username">
+                    <label for="username" id="username-label">Enter Username or Email</label>
+                    <input type="password" id="password">
+                    <label for="password" id="password-label">Enter Password</label>
+
+                </div>
+            </div>
+            <a href="resetPassword.html">Forgot Password?</a>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    <div class="register__container">
+        <form class="register-form" action="">
+            <h2>Register</h2>
+            <input type="text" id="username">
+            <p class="placeholder">
+                Enter Name
+            </p>
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Create Password">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</body>
+</html>

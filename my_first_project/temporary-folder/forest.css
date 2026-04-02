@@ -1,0 +1,239 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --mouse-x: 0px;
+    --mouse-y: 0px;
+}
+body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background-color: black;
+    height: max-content;
+    scroll-behavior: smooth;
+}
+
+.home-section {
+    perspective: 1000px;
+    overflow: hidden;
+}
+.layers__container {
+    height: 100vh;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--mouse-y)) rotateY(var(--mouse-x));
+    will-change: transform;
+    transition: transform 1.5s cubic-bezier(.05, .5, 0, 1);
+}
+.layer__item {
+    position: absolute;
+    inset: -5vw;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateZ(-100px) scale(1.2);
+    filter: blur(5px);
+}
+
+h1 {
+    color: white;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    font-size: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-nav {
+    position: fixed;
+    top: 20px;
+    left:0;
+    right:0;
+    z-index:1000;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+a {
+    transition: color 0.3s ease;
+    color: white;
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+a:hover {
+    color: #ffcc00;
+}
+
+.content__container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 24vw;
+    right: 24vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.content {
+    padding: 20px;
+    text-align: center;
+
+}
+
+.hero-content-button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 18px;
+    color: white;
+    background-color: transparent;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+.hero-content-button:hover {
+    background-color: white;
+    color: black;
+}
+
+.dashboard-section {
+    /*  */
+    /* perspective: 1000px; */
+    /* overflow: hidden; */
+    height: 100vh;
+    /* background: #0b1d13; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(images/dashboard-bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.main-content {
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-areas:"nav"
+    "main";
+}
+
+.main-content nav {
+    grid-area: "nav";
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.main-content main {
+    grid-area: "main";
+    height: 90vh;
+    width: 80%;
+    position: relative;
+    left: 10%;
+    right: 10%;
+}
+
+.contact-section {
+    /* perspective: 1000px; */
+    /* overflow: hidden; */
+    height: 100vh;
+    background: #0b1d13;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(images/contact-bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center; 
+}
+.about-section {
+    /* perspective: 1000px; */
+    /* overflow: hidden; */
+    height: 100vh;
+    background: #0b1d13;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(images/about-bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center; 
+}
+
+#home-button-dashboard, 
+#home-button-contact, 
+#home-button-about {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    padding: 20px 8px;
+    font-size: 16px;
+    background: transparent;
+    border: 2px solid white;
+    border-radius: 40px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#home-button-dashboard:hover,
+#home-button-contact:hover,
+#home-button-about:hover {
+    background-color: white;
+    color: black;
+}
+
+section {
+    position: relative;
+}
+
+.footer {
+    background-color: #0b1d13;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .content__container {
+        left: 10vw;
+        right: 10vw;
+    }
+    nav {
+        display: none;
+    }
+    ul {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+    }
+
+    nav:hover {
+        display: flex;
+        flex-direction: column;
+        top: 0;
+        background-color: rgba(6, 87, 6, 0.354);
+
+    }
+}
+
